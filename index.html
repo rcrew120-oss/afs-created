@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id" data-tema="gelap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AFS Created</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#101114;--kartu:#1b1d22;--teks:#f2f2f2;--redup:#9a9da6;--aksen:#e8e8e8;--atas:#101114;--garis:#30333b}
+[data-tema=terang]{--bg:#f4f5f7;--kartu:#fff;--teks:#15161a;--redup:#62656e;--aksen:#1d4ed8;--atas:#fff;--garis:#d9dbe1}
+[data-tema=ungu]{--bg:#130a1f;--kartu:#22133a;--atas:#ffffff;--aksen:#b98cff;--garis:#3d2663}
+[data-tema=merah]{--bg:#180708;--kartu:#2b0f12;--aksen:#ff6b6b;--garis:#55202a}
+[data-tema=biru]{--bg:#060d1c;--kartu:#0f1c37;--aksen:#6aa8ff;--garis:#213a6b}
+[data-tema=petir]{--bg:#05060c;--kartu:#111424;--aksen:#ffe84a;--garis:#3a3f22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--teks);font:15px system-ui,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--garis)}
+header b{letter-spacing:2px;color:var(--aksen)}
+main{padding:16px;max-width:760px;margin:auto}
+button,input{font:inherit;color:inherit}
+button{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:11px 14px;cursor:pointer}
+button:disabled{opacity:.4}
+.besar{display:block;width:100%;margin:0 0 12px;padding:18px;font-weight:800;letter-spacing:1px;border:2px solid var(--aksen)}
+.baris{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tema{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.tema button.aktif{border-color:var(--aksen);color:var(--aksen)}
+.catatan{font-size:11px;color:var(--redup);text-align:center;margin-top:40px}
+.merek{text-align:center;margin:14px 0 0;color:var(--aksen)}
+.merek h1{margin:0;font-size:34px;letter-spacing:3px}.merek h2{margin:4px 0;font-size:20px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+th,td{padding:9px 4px;border-bottom:1px solid var(--garis);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+th{color:var(--redup)}
+th:nth-child(1){width:34px}th:nth-child(2){width:52px}th:nth-child(4),th:nth-child(5){width:74px}
+td:nth-child(3),th:nth-child(3){text-align:left}
+tr.diganti td{color:var(--aksen);font-weight:700}
+input[type=search]{width:100%;background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:11px}
+input[type=checkbox]{width:18px;height:18px}
+.pohon button{display:block;width:100%;text-align:left;margin-bottom:6px}
+dialog{background:var(--kartu);color:var(--teks);border:1px solid var(--aksen);border-radius:14px;width:min(92vw,440px);max-height:80vh;overflow:auto}
+dialog::backdrop{background:#000b}
+#pesan{white-space:pre-wrap;word-break:break-word}
+#ikon{font-size:64px;text-align:center;animation:pop .4s}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.3)}}
+.getar{animation:getar .4s}
+@keyframes getar{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-6px)}}
+[data-tema=petir] body::after{content:"";position:fixed;inset:0;background:#cfe0ff;pointer-events:none;opacity:0;animation:kilat 6s infinite}
+@keyframes kilat{0%,91%,94%,100%{opacity:0}92%{opacity:.22}93%{opacity:.02}95%{opacity:.14}}
+#intro{position:fixed;inset:0;background:#000;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#intro video{width:100%;height:100%;object-fit:contain}
+#mulai,#lewati{position:absolute;color:#fff;background:#000;border-color:#fff}
+#lewati{bottom:24px;right:16px}
+#sibuk{position:fixed;inset:0;background:#000c;color:#fff;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:18px}
+</style>
+</head>
+<body>
+<div id="intro">
+  <video id="video" src="intro.mp4" playsinline preload="auto"></video>
+  <button id="mulai">▶ KETUK UNTUK MASUK</button>
+  <button id="lewati" hidden>Lewati</button>
+</div>
+<div id="sibuk" hidden></div>
+<header><b>AFS CREATED</b><button id="saklar" aria-label="Tema gelap atau terang">🌙 GELAP: ON</button></header>
+<main>
+<section id="beranda">
+  <button class="besar" id="buka">📂 BUKA ISO KALIAN</button>
+  <button class="besar" id="simpan" disabled>💾 SIMPAN ISO LANGSUNG</button>
+  <button class="besar" id="simpanMod" disabled>📀 SIMPAN ISO _mod.iso</button>
+  <p id="status" style="text-align:center">Belum ada ISO dibuka.</p>
+  <button class="besar" id="keIsi" hidden>➡ LIHAT ISI ISO</button>
+  <div class="tema" id="tema">
+    <button data-t="ungu">Ungu Gelap</button><button data-t="merah">Merah Gelap</button>
+    <button data-t="biru">Biru Gelap</button><button data-t="petir">⚡ Petir</button>
+  </div>
+  <p class="catatan">CATATAN : DI WAJIBKAN UNTUK CADANGKAN ISO SEBELUM MENGGUNAKAN APLIKASI INI, KARENA BIAR TIDAK ADA KESALAHAN SAAT IMPORT FILE, JIKA ISO ANDA RUSAK? SAYA TIDAK TANGGUNG JAWAB</p>
+  <div class="merek"><h1>AFS CREATED</h1><h2>CREATED BY : NNOEL XD</h2></div>
+</section>
+
+<section id="layarIso" hidden>
+  <div class="baris"><button data-ke="beranda">⬅ Beranda</button></div>
+  <h3 id="namaIso"></h3>
+  <div class="pohon" id="pohon"></div>
+</section>
+
+<section id="layarAfs" hidden>
+  <div class="baris"><button data-ke="layarIso">⬅ Kembali</button><button data-ke="beranda">💾 Simpan</button></div>
+  <h3 id="judulAfs"></h3>
+  <input type="search" id="cari" placeholder="Cari nama, mis. pl00 atau r1">
+  <div class="baris">
+    <button id="importBanyak">📥 IMPORT / GANTI BANYAK</button>
+    <button id="ekspor">📤 EKSPOR TERPILIH</button>
+    <button id="batalSemua">↩ Batalkan semua</button>
+  </div>
+  <table>
+    <thead><tr><th><input type="checkbox" id="semua" aria-label="Pilih semua yang tampil"></th><th>NO.</th><th>NAMA</th><th>LENGTH</th><th>MAX</th></tr></thead>
+    <tbody id="tabel"></tbody>
+  </table>
+</section>
+</main>
+<dialog id="dlg"><div id="ikon"></div><p id="pesan"></p><div class="baris" id="aksi"></div></dialog>
+<input type="file" id="pilih" hidden>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
